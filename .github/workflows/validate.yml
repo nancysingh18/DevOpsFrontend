@@ -1,3 +1,4 @@
+
 name: Validate Files
 
 on:
@@ -5,17 +6,13 @@ on:
 
 jobs:
   validate-file:
-    runs-on: ubantu-latest
-    steps: 
-     - name: get-repo-code
-       uses: actions/checkout@v4
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
 
-     - name: validate html file
-       run: test -f index.html
+      - name: validate html file
+        run: test -f index.html
 
-     - name: validate script file
-       run: test -f script.js
-
-   
-     
- 
+      - name: validate script file
+        run: test -f script.js
