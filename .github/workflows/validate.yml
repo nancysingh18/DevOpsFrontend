@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: get-repo-html
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
       - name: validate html file
         run: test -f index.html
 
@@ -22,6 +24,8 @@ jobs:
     steps:
       - name: get-repo-script
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
       - name: validate script file
         run: test -f script.js
 
@@ -31,8 +35,9 @@ jobs:
     steps:
       - name: get-repo-code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
       - name: validate code
         run: node --check script.js
       - name: validate html code
         run: npx --yes htmlhint index.html
-
