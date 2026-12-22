@@ -1,8 +1,7 @@
 name: First Workflow
 
-on: 
- push:
- workflow_dispatch:
+on:
+  push:
 
 jobs:
   first-jobs:
@@ -14,5 +13,5 @@ jobs:
       - name: bye Github Action
         run: echo "byeeee !!!!!!"
 
-      - name: falied 
+      - name: failed
         run: exit 1
