@@ -1,3 +1,4 @@
+
 name: Second Workflow
 
 on:
@@ -5,7 +6,7 @@ on:
 
 jobs:
   hello-jobs:
-    runs-on: ubantu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: "Hello......."
         run: echo "hellooooooooooooooooooooooooo"
