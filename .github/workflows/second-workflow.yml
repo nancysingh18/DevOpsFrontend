@@ -1,0 +1,14 @@
+name: Second Workflow
+
+on:
+  push:
+
+jobs:
+  hello-jobs:
+    runs-on: ubantu-latest
+    steps:
+      - name: "Hello......."
+        run: echo "hellooooooooooooooooooooooooo"
+
+      - name: "bye"
+        run: echo "byeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
