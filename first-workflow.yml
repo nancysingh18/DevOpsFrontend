@@ -13,3 +13,6 @@ jobs:
 
       - name: bye Github Action
         run: echo "byeeee !!!!!!"
+
+      - name: falied 
+        run: exit 1

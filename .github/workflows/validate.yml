@@ -2,12 +2,13 @@ name: Validate Files
 
 on:
   workflow_run:
-   workflows: [First Workflow]
-   types: 
-    - completed
+    workflows: [First Workflow]
+    types:
+      - completed
 
 jobs:
   validate-html:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: get-repo-html
@@ -16,6 +17,7 @@ jobs:
         run: test -f index.html
 
   validate-js:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: get-repo-script
@@ -32,4 +34,4 @@ jobs:
       - name: validate code
         run: node --check script.js
       - name: validate html code
-        run: npx htmlhint index.html
+        run: npx --yes htmlhint index.html
