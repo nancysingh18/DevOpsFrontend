@@ -2,7 +2,7 @@ name: Validate Files
 
 on:
   workflow_run:
-   workflows: [first-workflow]
+   workflows: [First Workflow]
    types: 
     - completed
 
