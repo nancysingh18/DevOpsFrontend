@@ -1,7 +1,10 @@
 name: Validate Files
 
 on:
-  push:
+  workflow_run:
+   workflows: [first-workflow]
+   types: 
+    - completed
 
 jobs:
   validate-html:
